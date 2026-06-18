@@ -1,0 +1,90 @@
+# =========================
+# Node Modules
+# =========================
+node_modules/
+
+docs/
+!src/docs/
+init.sql
+secrets/
+*service-account*.json
+
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Build / Dist
+# =========================
+dist/
+build/
+out/
+
+# =========================
+# TypeScript
+# =========================
+*.tsbuildinfo
+
+# =========================
+# Prisma
+# =========================
+/prisma/generated
+/src/generated
+/prisma/migrations/dev.db
+/prisma/migrations/dev.db-journal
+
+# Optional: keep schema tracked
+# (DO NOT ignore schema.prisma in most cases)
+
+# =========================
+# Coverage
+# =========================
+coverage/
+.early.coverage
+
+# =========================
+# Keys / Secrets
+# =========================
+keys/
+*.pem
+*.key
+*.crt
+
+# =========================
+# AWS / S3 uploads (if local temp storage used)
+# =========================
+uploads/
+tmp/
+
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# Misc
+# =========================
+*.swp
+*.swo
+.prettierignore
+.prettierrc
+
+/src/generated/prisma
+
+/src/generated/prisma

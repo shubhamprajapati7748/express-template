@@ -1,0 +1,44 @@
+model Student {
+  id           BigInt    @id @default(autoincrement())
+  countryCode  Int       @map("country_code") @db.SmallInt
+  mobileNumber String    @unique @map("mobile_number") @db.VarChar(15)
+  lastLoginAt  DateTime? @map("last_login_at") @db.Timestamptz(6)
+
+  isDeleted   Boolean   @default(false) @map("is_deleted")
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById BigInt?   @map("deleted_by")
+
+  createdById BigInt?  @map("created_by")
+  updatedById BigInt?  @map("updated_by")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy Employee?         @relation("StudentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy Employee?         @relation("StudentUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy Employee?         @relation("StudentDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+  keystores StudentKeystore[]
+
+  @@index([mobileNumber])
+  @@index([countryCode, mobileNumber])
+  @@index([isDeleted])
+  @@index([createdAt])
+  @@map("students")
+}
+
+model StudentKeystore {
+  id           BigInt  @id @default(autoincrement())
+  studentId    BigInt  @map("student_id")
+  primaryKey   String  @map("primary_key") @db.Text
+  secondaryKey String  @map("secondary_key") @db.Text
+  status       Boolean @default(true)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([studentId, primaryKey, status])
+  @@index([studentId, primaryKey, secondaryKey])
+  @@map("student_keystores")
+}
